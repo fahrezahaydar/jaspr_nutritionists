@@ -1,0 +1,23 @@
+{
+  "name": "nutritionist",
+  "version": "1.0.0",
+  "description": "A new jaspr project.",
+  "main": "tailwind.config.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "build:css": "tailwindcss -i web/styles.tw.css -o web/styles.css --minify && tailwindcss -i web/css/component.tw.css -o web/css/component.css --minify && tailwindcss -i web/css/widget.tw.css -o web/css/widget.css --minify",
+    "watch:css": "tailwindcss -i web/styles.tw.css -o web/styles.css --watch",
+    "serve": "npm run build:css && jaspr serve",
+    "build": "npm run build:css && jaspr build --dart-define=SITE_URL=${SITE_URL:-https://nutritionist.example.com} --dart-define=BASE_PATH=${BASE_PATH:-/} --dart-define=CONTACT_ENDPOINT=${CONTACT_ENDPOINT:-}",
+    "postbuild": "node scripts/postbuild.mjs",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
